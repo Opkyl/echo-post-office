@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Post Office — every letter you change changes the world</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { createGame } from './src/game.js';
+import { render } from './src/render.js';
+import { bindInput } from './src/input.js';
+import { gameForShot } from './src/shots.js';
+
+const root = document.getElementById('app');
+const shot = new URLSearchParams(location.search).get('shot');
+const game = shot ? gameForShot(shot) : createGame();
+const redraw = () => render(game, root);
+bindInput(game, root, redraw);
+redraw();
+</script>
+</body>
+</html>
